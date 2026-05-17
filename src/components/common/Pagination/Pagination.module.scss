@@ -1,0 +1,48 @@
+$max-width: 1440px;
+$border: #e5e7eb;
+$text: #111827;
+$muted: #474747;
+$bg: #ffffff;
+$violet: #5533FF;
+$violet-dark: #633fcc;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 0 0;
+}
+
+.pageBtn,
+.pageNum {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid $border;
+  background: #fff;
+  color: $text;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rgba(107, 70, 193, 0.35);
+  }
+}
+
+.pageNum {
+  padding: 0 8px;
+}
+
+.pageNumActive {
+  background: $violet;
+  border-color: $violet;
+  color: #fff;
+}
+
+.dots {
+  color: $muted;
+  font-size: 16px;
+  padding: 0 2px;
+}
