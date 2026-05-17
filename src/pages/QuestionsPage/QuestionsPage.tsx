@@ -1,11 +1,11 @@
-import {QuestionsList} from "../components/questions/QuestionsList/QuestionsList.tsx";
-import {useQuestions} from "../hooks/questions/useQuestions.ts";
-import {useDebounce} from "../hooks/common/useDebounce.ts";
+import {QuestionsList} from "../../components/questions/QuestionsList/QuestionsList.tsx";
+import {useQuestions} from "../../hooks/questions/useQuestions.ts";
+import {useDebounce} from "../../hooks/common/useDebounce.ts";
 import {useEffect, useState} from "react";
-import {QuestionsSidebar} from "../components/questions/QuestionsSidebar/QuestionsSidebar.tsx";
-import {useSkillsQuery} from "../hooks/questions/useSkillsQuery.ts";
-import {QuestionsPagination} from "../components/questions/QuestionsList/QuestionsPagination/QuestionsPagination.tsx";
-import {useSpecializationsQuery} from "../hooks/questions/useSpecializationsQuery.ts";
+import {QuestionsSidebar} from "../../components/questions/QuestionsSidebar/QuestionsSidebar.tsx";
+import {useSkillsQuery} from "../../hooks/questions/useSkillsQuery.ts";
+import {Pagination} from "../../components/common/Pagination/Pagination.tsx";
+import {useSpecializationsQuery} from "../../hooks/questions/useSpecializationsQuery.ts";
 
 function QuestionsPage() {
     const {questions, total, isLoading, error, params, setParams, setFilters} = useQuestions();
@@ -36,8 +36,8 @@ function QuestionsPage() {
                             error={error}
                             total={total}
                             pagination={
-                                <QuestionsPagination page={params.page ?? 1} goToPage={handlePageChange}
-                                                     totalPages={totalPages}/>
+                                <Pagination page={params.page ?? 1} onPageChange={handlePageChange}
+                                            totalPages={totalPages}/>
                             }
                         />
                     </div>

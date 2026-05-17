@@ -8,7 +8,7 @@ interface UseSkillsReturn {
     error: string | null;
 }
 
-export const useSkills = (): UseSkillsReturn => {
+export const useSkillsQuery = (): UseSkillsReturn => {
     const [skills, setSkills] = useState<ISkills[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);

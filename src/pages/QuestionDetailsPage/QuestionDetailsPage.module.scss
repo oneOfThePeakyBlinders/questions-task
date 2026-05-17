@@ -1,0 +1,53 @@
+.page {
+  text-align: left;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.headerCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 10px 0 #6a63761a;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #111827;
+}
+
+.description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.state {
+  padding: 48px 24px;
+  text-align: center;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.stateError {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .headerCard {
+    padding: 18px 16px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+}

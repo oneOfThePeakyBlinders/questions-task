@@ -1,0 +1,154 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.infoCard,
+.guruCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 10px 0 #6a63761a;
+  text-align: left;
+}
+
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+
+  strong {
+    background: #5533ff;
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #111827;
+  background: #fff;
+}
+
+.skillIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keyword {
+  font-size: 13px;
+  color: #2563eb;
+  cursor: default;
+}
+
+.author {
+  margin: 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+.authorName {
+  color: #5533ff;
+  font-weight: 500;
+}
+
+.guruCard {
+  border: 1px solid rgba(85, 51, 255, 0.35);
+}
+
+.guruHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.guruAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.guruName {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.guruRole {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.guruDescription {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.guruLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.guruLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(85, 51, 255, 0.1);
+  color: #5533ff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(85, 51, 255, 0.18);
+  }
+}

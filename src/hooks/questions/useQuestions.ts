@@ -1,8 +1,8 @@
 import {useState, useEffect, useCallback} from 'react';
 import {useSearchParams} from 'react-router-dom';
-import {getQuestions} from '../api/questions';
-import type {Question, PublicQueryParams} from '../types/questions';
-import {getInitialQuestionParams} from '../utils/getInitialQuestionParams';
+import {getQuestions} from '../../api/questions.ts';
+import type {Question, PublicQueryParams} from '../../types/questions.ts';
+import {getInitialQuestionParams} from '../../utils/query/getInitialQuestionParams.ts';
 
 
 interface UseQuestionsReturn {
@@ -12,6 +12,7 @@ interface UseQuestionsReturn {
     error: string | null;
     params: PublicQueryParams;
     setParams: (patch: Partial<PublicQueryParams>) => void;
+    setFilters: (filters: Partial<PublicQueryParams>) => void;
 }
 
 export const useQuestions = (): UseQuestionsReturn => {
@@ -24,7 +25,11 @@ export const useQuestions = (): UseQuestionsReturn => {
 
 
     const setParams = useCallback((patch: Partial<PublicQueryParams>) => {
-        setParamsState(prev => ({...prev, ...patch, page: 1}));
+        setParamsState(prev => ({...prev, ...patch}));
+    }, []);
+
+    const setFilters = useCallback((patch: Partial<PublicQueryParams>) => {
+        setParamsState(prev => ({ ...prev, ...patch, page: 1 }));
     }, []);
 
     useEffect(() => {
@@ -44,10 +49,6 @@ export const useQuestions = (): UseQuestionsReturn => {
 
         if (params.specializationId?.length) {
             query.set('specializationId', params.specializationId.join(','));
-            const spec = SPECIALIZATIONS.find((s) => s.id === filters.specializationId);
-            if (spec?.slug) {
-                params.set('specializationSlug', spec.slug);
-            }
         }
 
         if (params.complexity?.length) {
@@ -85,5 +86,5 @@ export const useQuestions = (): UseQuestionsReturn => {
         };
     }, [params]);
 
-    return {questions, total, isLoading, error, params, setParams};
+    return {questions, total, isLoading, error, params, setParams, setFilters};
 };

@@ -1,0 +1,116 @@
+.content {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #374151;
+  text-align: left;
+
+  :global(p) {
+    margin: 0 0 12px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  :global(h2),
+  :global(h3) {
+    margin: 20px 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  :global(ul),
+  :global(ol) {
+    margin: 0 0 12px;
+    padding-left: 1.4em;
+  }
+
+  :global(li) {
+    margin-bottom: 6px;
+  }
+
+  :global(strong) {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  :global(p code),
+  :global(li code),
+  :global(td code) {
+    font-family: 'Fira Code', ui-monospace, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+  }
+}
+
+.codeBlock {
+  position: relative;
+  margin: 12px 0 16px;
+  padding: 16px 18px 18px;
+  border-radius: 12px;
+  background: #282c34 !important;
+  border: none !important;
+  overflow-x: auto;
+
+  :global(code) {
+    display: block;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    font-family: 'Fira Code', ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #abb2bf;
+    white-space: pre;
+  }
+}
+
+.copyBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ca3af;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #e5e7eb;
+  }
+}
+
+.copyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .content {
+    font-size: 14px;
+  }
+
+  .codeBlock {
+    padding: 14px 14px 16px;
+    border-radius: 10px;
+
+    :global(code) {
+      font-size: 12px;
+    }
+  }
+}

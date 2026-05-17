@@ -1,14 +1,14 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import styles from './QuestionsPagination.module.scss'
-import {buildPaginationModel, DOTS} from "../../../../utils/pagination/buildPaginationModel.ts";
+import styles from './Pagination.module.scss'
+import {buildPaginationModel, DOTS} from "../../../utils/pagination/buildPaginationModel.ts";
 
 type Props = {
     page: number;
     totalPages: number;
-    goToPage: (p: number) => void;
+    onPageChange: (p: number) => void;
 };
 
-export function QuestionsPagination({ page, totalPages, goToPage }: Props) {
+export function Pagination({ page, totalPages, onPageChange }: Props) {
     if (totalPages <= 1) return <nav className={styles.pagination} aria-hidden />;
 
     const model = buildPaginationModel(page, totalPages);
@@ -18,7 +18,7 @@ export function QuestionsPagination({ page, totalPages, goToPage }: Props) {
             <button
                 type="button"
                 className={styles.pageBtn}
-                onClick={() => goToPage(page - 1)}
+                onClick={() => onPageChange(page - 1)}
                 disabled={page === 1}
                 aria-label="Предыдущая страница"
             >
@@ -34,7 +34,7 @@ export function QuestionsPagination({ page, totalPages, goToPage }: Props) {
                         key={item}
                         type="button"
                         className={`${styles.pageNum} ${item === page ? styles.pageNumActive : ''}`}
-                        onClick={() => goToPage(item)}
+                        onClick={() => onPageChange(item)}
                         aria-current={item === page ? 'page' : undefined}
                     >
                         {item}
@@ -45,7 +45,7 @@ export function QuestionsPagination({ page, totalPages, goToPage }: Props) {
             <button
                 type="button"
                 className={styles.pageBtn}
-                onClick={() => goToPage(page + 1)}
+                onClick={() => onPageChange(page + 1)}
                 disabled={page === totalPages}
                 aria-label="Следующая страница"
             >

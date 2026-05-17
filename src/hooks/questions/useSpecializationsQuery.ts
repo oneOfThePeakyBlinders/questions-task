@@ -1,4 +1,3 @@
-// src/hooks/useSpecializations.ts
 import { useState, useEffect } from 'react';
 import { getSpecializations } from '../../api/specializations.ts';
 import type { ISpecializations } from '../../types/questions.ts';
@@ -9,7 +8,7 @@ interface UseSpecializationsReturn {
     error: string | null;
 }
 
-export const useSpecializations = (): UseSpecializationsReturn => {
+export const useSpecializationsQuery = (): UseSpecializationsReturn => {
     const [specializations, setSpecializations] = useState<ISpecializations[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);

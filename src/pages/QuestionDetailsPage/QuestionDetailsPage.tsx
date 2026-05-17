@@ -1,11 +1,11 @@
 import { useParams } from 'react-router-dom';
-import { useQuestion } from '../hooks/questions/useQuestion';
-import { useQuestionNavigation } from '../hooks/questions/useQuestionNavigation';
-import { QuestionDetailsNav } from '../components/questions/QuestionDetails/QuestionDetailsNav/QuestionDetailsNav';
-import { ExpandableAnswer } from '../components/questions/QuestionDetails/ExpandableAnswer/ExpandableAnswer';
-import { QuestionDetailsSidebar } from '../components/questions/QuestionDetails/QuestionDetailsSidebar/QuestionDetailsSidebar';
-import { CodeSnippet } from '../components/questions/CodeSnippet/CodeSnippet';
-import pageStyles from './QuestionDetailsPage.module.scss';
+import { useQuestion } from '../../hooks/questions/useQuestion.ts';
+import { useQuestionNavigation } from '../../hooks/questions/useQuestionNavigation.ts';
+import { QuestionDetailsNav } from '../../components/questions/QuestionDetails/QuestionDetailsNav/QuestionDetailsNav.tsx';
+import { ExpandableAnswer } from '../../components/questions/QuestionDetails/ExpandableAnswer/ExpandableAnswer.tsx';
+import { QuestionDetailsSidebar } from '../../components/questions/QuestionDetails/QuestionDetailsSidebar/QuestionDetailsSidebar.tsx';
+import { CodeSnippet } from '../../components/questions/CodeSnippet/CodeSnippet.tsx';
+import styles from './QuestionDetailsPage.module.scss';
 
 export function QuestionDetailsPage() {
     const { id } = useParams<{ id: string }>();
@@ -14,9 +14,9 @@ export function QuestionDetailsPage() {
 
     if (isLoading) {
         return (
-            <div className={`page ${pageStyles.page}`}>
+            <div className={`page ${styles.page}`}>
                 <div className="container">
-                    <p className={pageStyles.state}>Загрузка...</p>
+                    <p className={styles.state}>Загрузка...</p>
                 </div>
             </div>
         );
@@ -24,9 +24,9 @@ export function QuestionDetailsPage() {
 
     if (error || !question) {
         return (
-            <div className={`page ${pageStyles.page}`}>
+            <div className={`page ${styles.page}`}>
                 <div className="container">
-                    <p className={`${pageStyles.state} ${pageStyles.stateError}`}>
+                    <p className={`${styles.state} ${styles.stateError}`}>
                         {error ?? 'Вопрос не найден'}
                     </p>
                 </div>
@@ -35,14 +35,14 @@ export function QuestionDetailsPage() {
     }
 
     return (
-        <div className={`page ${pageStyles.page}`}>
+        <div className={`page ${styles.page}`}>
             <div className="container">
                 <div className="layout">
-                    <div className={`mainColumn ${pageStyles.main}`}>
-                        <header className={pageStyles.headerCard}>
-                            <h1 className={pageStyles.title}>{question.title}</h1>
+                    <div className={`mainColumn ${styles.main}`}>
+                        <header className={styles.headerCard}>
+                            <h1 className={styles.title}>{question.title}</h1>
                             {question.description && (
-                                <p className={pageStyles.description}>{question.description}</p>
+                                <p className={styles.description}>{question.description}</p>
                             )}
                         </header>
 

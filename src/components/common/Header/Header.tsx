@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import styles from './Header.module.scss';
-import logo from '../../assets/icons/logo.svg';
+import logo from '../../../assets/icons/logo.svg';
 import {Menu, X} from 'lucide-react';
-import {ROUTES} from "../../constants/routes.ts";
+import {ROUTES} from "../../../constants/routes.ts";
 import {Link} from "react-router-dom";
 
 function Header() {
